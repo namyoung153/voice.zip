@@ -280,9 +280,9 @@ footer{padding:34px 0 96px;color:var(--sub);font-size:14px;text-align:center;bor
   ga:'',                 // GA4 측정 ID (예: 'G-XXXXXXXXXX'). 비어 있으면 측정하지 않음
   perMinuteChars:null,   // 분당 읽는 글자 수 (예상 녹음 길이 계산용)
   pkgs:{
-   BASIC:   {price:50000,  limit:null, overChars:null, overPrice:null},  // limit: 공백 포함 몇 자까지 / overChars: 초과 몇 자당 / overPrice: 추가 금액
-   STANDARD:{price:100000, limit:null, overChars:null, overPrice:null},
-   PREMIUM: {price:150000, limit:null, overChars:null, overPrice:null}
+   BASIC:   {price:50000,  limit:800, overChars:800, overPrice:50000},   // limit: 공백 포함 800자까지 / 초과 시 800자 구간마다 기본가 추가 (801~1,600자 = 2배)
+   STANDARD:{price:100000, limit:800, overChars:800, overPrice:100000},
+   PREMIUM: {price:150000, limit:800, overChars:800, overPrice:150000}
   }
  };
  var USE={nonprofit:{label:'비상업',pkg:'BASIC'},commercial:{label:'상업',pkg:'STANDARD'},broadcast:{label:'TV·방송 광고',pkg:'PREMIUM'}};
@@ -324,7 +324,7 @@ footer{padding:34px 0 96px;color:var(--sub);font-size:14px;text-align:center;bor
   buildReq();
  }
  function reqText(){var n=chars(),t=ta.value.trim(),sum=t.length>1200?t.slice(0,1200)+'\n(이하 생략 · 전체 대본은 DM·첨부로 보내드릴게요)':t;
-  return '안녕하세요, 견적과 일정을 문의드립니다.\n\n용도: '+(use?USE[use].label:'-')+'\n글자 수(공백 포함): '+n.toLocaleString('ko-KR')+'자\n추천 패키지: '+(use?USE[use].pkg:'-')+'\n\n[대본]\n'+sum}
+  return '안녕하세요, 견적과 일정을 문의드립니다.\n\n용도: '+(use?USE[use].label:'-')+'\n글자 수(공백 포함): '+n.toLocaleString('ko-KR')+'자\n추천 패키지: '+(use?USE[use].pkg:'-')+'\n예상 금액: '+$('rPrice').textContent.replace(/^예상 /,'')+'\n\n[대본]\n'+sum}
  function buildReq(){var body=reqText();$('mailBtn').href='mailto:namyoung153@naver.com?subject='+encodeURIComponent('[견적 문의] '+(use?USE[use].label:'')+' '+chars()+'자')+'&body='+encodeURIComponent(body)}
  function copyText(t,done){try{navigator.clipboard.writeText(t).then(done).catch(function(){})}catch(e){}}
  ta.addEventListener('input',calc);
